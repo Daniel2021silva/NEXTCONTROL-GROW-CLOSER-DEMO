@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Demo Instagram | NextControl Closer IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/instagram.css" />
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">NC</div>
+        <div>
+          <strong>NextControl</strong>
+          <span>Closer IA</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="instagram-demo.html">Instagram</a>
+        <a href="whatsapp-demo.html">WhatsApp</a>
+        <a href="chat-sdr.html">SDR IA</a>
+        <a href="chat-closer.html">Closer IA</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="proposta.html" class="menu-btn">Proposta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="instagram-hero">
+      <div class="container instagram-grid">
+
+        <div class="instagram-content">
+          <span class="badge">Instagram Direct + Comentários</span>
+
+          <h1>
+            Transforme comentários em conversas qualificadas no Direct.
+          </h1>
+
+          <p class="hero-text">
+            Quando o cliente comenta “tenho interesse”, “preço?” ou chama no direct,
+            a IA não entrega uma resposta fria. Ela abre conversa, entende a dor
+            e qualifica o lead antes de enviar para o vendedor ou closer.
+          </p>
+
+          <div class="hero-actions">
+            <a href="chat-sdr.html" class="btn-primary">
+              Ver SDR IA
+            </a>
+
+            <a href="dashboard.html" class="btn-secondary">
+              Ver painel
+            </a>
+          </div>
+
+          <div class="instagram-flow">
+            <div class="flow-item">
+              <span>01</span>
+              <div>
+                <strong>Cliente comenta</strong>
+                <p>Exemplo: “tenho interesse”, “preço?”, “chama”.</p>
+              </div>
+            </div>
+
+            <div class="flow-item">
+              <span>02</span>
+              <div>
+                <strong>IA chama no Direct</strong>
+                <p>Abre a conversa com pergunta consultiva.</p>
+              </div>
+            </div>
+
+            <div class="flow-item">
+              <span>03</span>
+              <div>
+                <strong>Lead qualificado</strong>
+                <p>A IA identifica dor, urgência, pagamento e intenção.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="instagram-demo-card">
+
+          <div class="instagram-window">
+
+            <div class="instagram-top">
+              <div class="insta-profile">
+                <div class="insta-avatar">LC</div>
+                <div>
+                  <strong>@loja_celulares</strong>
+                  <span>Post patrocinado</span>
+                </div>
+              </div>
+
+              <div class="insta-dots">•••</div>
+            </div>
+
+            <div class="post-creative">
+              <div class="creative-badge">
+                Oferta da semana
+              </div>
+
+              <h2>
+                Seu celular trava bem na hora da venda?
+              </h2>
+
+              <p>
+                Troque por um aparelho com bateria forte, boa memória
+                e parcelamento facilitado.
+              </p>
+
+              <div class="creative-phone">
+                <div class="phone-line"></div>
+                <div class="phone-line short"></div>
+                <div class="phone-button"></div>
+              </div>
+            </div>
+
+            <div class="post-actions">
+              <span>♡</span>
+              <span>💬</span>
+              <span>↗</span>
+            </div>
+
+            <div class="post-caption">
+              <strong>loja_celulares</strong>
+              Celular travando, bateria acabando ou câmera ruim?
+              Chama no direct e veja a melhor opção para você.
+            </div>
+
+            <div class="post-comment">
+              <strong>cliente_123:</strong>
+              tenho interesse
+            </div>
+
+            <button class="simulate-btn" data-simulate-dm>
+              Simular resposta automática no Direct
+            </button>
+
+            <div id="dmResult"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section dark-section">
+      <div class="container split">
+
+        <div>
+          <span class="badge">Por que isso vende mais?</span>
+
+          <h2>
+            A IA não responde “qual preço?” de forma seca.
+          </h2>
+
+          <p>
+            Em vez de simplesmente mandar valor e perder o cliente, a IA pergunta
+            o motivo da troca, entende a urgência e direciona o cliente para
+            o modelo certo.
+          </p>
+
+          <a href="chat-closer.html" class="btn-primary">
+            Ver Closer IA
+          </a>
+        </div>
+
+        <div class="response-card">
+          <h3>Exemplo de resposta inteligente</h3>
+
+          <div class="dm-message bot">
+            Oi! Vi que você comentou “tenho interesse”.
+            Antes de te passar qualquer opção, me conta:
+            hoje você quer trocar de celular por bateria,
+            câmera, travamento, memória ou preço?
+          </div>
+
+          <div class="dm-message user">
+            Meu celular trava muito e a bateria não dura.
+          </div>
+
+          <div class="dm-message bot">
+            Entendi. Isso atrapalha mais no trabalho,
+            nos estudos ou no uso do dia a dia?
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="badge">Aplicação para duas lojas</span>
+
+          <h2>
+            Cada lead pode ser separado por origem e unidade.
+          </h2>
+
+          <p>
+            O painel pode mostrar se o cliente veio do Instagram, WhatsApp,
+            campanha paga, loja centro ou loja bairro.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="feature-card">
+            <div class="feature-number">01</div>
+            <h3>Comentário capturado</h3>
+            <p>
+              A IA identifica comentários com intenção comercial e inicia
+              abordagem no direct.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">02</div>
+            <h3>Lead qualificado</h3>
+            <p>
+              O sistema registra dor, produto de interesse, forma de pagamento
+              e urgência.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-number">03</div>
+            <h3>Encaminhamento</h3>
+            <p>
+              O cliente pode ir para vendedor humano, closer IA ou link de
+              pagamento.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <strong>NextControl Closer IA</strong>
+      <span>Demo Instagram para captação, qualificação e vendas.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/instagram.js"></script>
+</body>
+</html>

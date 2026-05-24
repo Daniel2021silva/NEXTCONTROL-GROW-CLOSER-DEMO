@@ -1,0 +1,377 @@
+/* PROPOSTA COMERCIAL */
+
+.proposal-hero {
+  padding: 78px 0 64px;
+}
+
+.proposal-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.proposal-content h1 {
+  max-width: 780px;
+}
+
+.proposal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* CARD DESTAQUE */
+
+.proposal-highlight {
+  position: relative;
+  padding: 34px;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at top right, rgba(245, 180, 0, 0.18), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(245, 180, 0, 0.25);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.proposal-highlight::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(245, 180, 0, 0.13);
+  filter: blur(70px);
+  top: -80px;
+  right: -80px;
+}
+
+.proposal-highlight > * {
+  position: relative;
+  z-index: 2;
+}
+
+.proposal-highlight span {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(245, 180, 0, 0.12);
+  border: 1px solid rgba(245, 180, 0, 0.28);
+  color: var(--gold-soft);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.proposal-highlight h2 {
+  margin-top: 18px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  color: var(--gold-soft);
+}
+
+.proposal-highlight p {
+  margin-top: 14px;
+  color: #dedede;
+}
+
+.highlight-price {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.highlight-price div {
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid var(--line);
+}
+
+.highlight-price small {
+  display: block;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.highlight-price strong {
+  display: block;
+  color: var(--white);
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* PLANOS */
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.032));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.featured-plan {
+  border-color: rgba(245, 180, 0, 0.46);
+  background:
+    radial-gradient(circle at top right, rgba(245, 180, 0, 0.16), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+  transform: translateY(-10px);
+}
+
+.plan-tag {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(245, 180, 0, 0.11);
+  border: 1px solid rgba(245, 180, 0, 0.26);
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.plan-card h3 {
+  font-size: 1.65rem;
+  margin-bottom: 10px;
+}
+
+.plan-card p {
+  min-height: 78px;
+}
+
+.plan-price {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--line);
+}
+
+.plan-price span {
+  display: block;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.plan-price strong {
+  display: block;
+  color: var(--gold-soft);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.plan-monthly {
+  margin-top: 12px;
+  padding: 13px 16px;
+  border-radius: 999px;
+  text-align: center;
+  background: rgba(245, 180, 0, 0.1);
+  border: 1px solid rgba(245, 180, 0, 0.22);
+  color: var(--white);
+  font-weight: 900;
+}
+
+.plan-card ul {
+  margin-top: 22px;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.plan-card li {
+  position: relative;
+  padding-left: 26px;
+  color: #dadada;
+  line-height: 1.45;
+  font-size: 0.94rem;
+}
+
+.plan-card li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold-soft);
+  font-weight: 900;
+}
+
+/* INCLUSO */
+
+.included-card {
+  display: grid;
+  gap: 14px;
+}
+
+.included-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+}
+
+.included-item span {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: rgba(245, 180, 0, 0.12);
+  color: var(--gold-soft);
+  font-weight: 900;
+}
+
+.included-item strong {
+  display: block;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.included-item p {
+  font-size: 0.92rem;
+}
+
+/* ROI */
+
+.roi-box {
+  max-width: 900px;
+  text-align: center;
+}
+
+.roi-box h2 {
+  margin-top: 16px;
+}
+
+.roi-box p {
+  max-width: 720px;
+  margin: 16px auto 28px;
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.roi-grid div {
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--line);
+}
+
+.roi-grid span {
+  display: block;
+  color: var(--muted);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.roi-grid strong {
+  display: block;
+  color: var(--gold-soft);
+  font-size: 2.1rem;
+}
+
+/* TIMELINE */
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.timeline-item {
+  padding: 24px;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.032));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.timeline-item span {
+  display: inline-flex;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(245, 180, 0, 0.11);
+  border: 1px solid rgba(245, 180, 0, 0.23);
+  color: var(--gold-soft);
+  font-size: 0.8rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.timeline-item strong {
+  display: block;
+  color: var(--white);
+  margin-bottom: 10px;
+  font-size: 1.04rem;
+}
+
+.timeline-item p {
+  font-size: 0.92rem;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1060px) {
+  .proposal-grid,
+  .plans-grid,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-plan {
+    transform: none;
+  }
+
+  .plan-card p {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .roi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-hero {
+    padding-top: 48px;
+  }
+
+  .proposal-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-highlight {
+    padding: 26px;
+  }
+
+  .highlight-price strong,
+  .plan-price strong,
+  .roi-grid strong {
+    font-size: 1.8rem;
+  }
+
+  .included-item {
+    align-items: flex-start;
+  }
+}

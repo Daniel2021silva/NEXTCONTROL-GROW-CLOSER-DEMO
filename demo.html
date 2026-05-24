@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Demo NextControl Closer IA</title>
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101013;
+      --panel-2: #17171b;
+      --gold: #f5b400;
+      --gold-2: #ffd76a;
+      --text: #f7f7f7;
+      --muted: #a8a8a8;
+      --line: rgba(255,255,255,.11);
+      --green: #25d366;
+      --ig-pink: #d62976;
+      --ig-purple: #833ab4;
+      --blue: #4da3ff;
+      --red: #ff5b5b;
+      --shadow: 0 30px 90px rgba(0,0,0,.55);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(245,180,0,.18), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(5,5,5,.86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), #8a6200);
+      color: #080808;
+      font-weight: 900;
+      box-shadow: 0 0 34px rgba(245,180,0,.32);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--gold-2);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .nav-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--gold-2);
+      background: rgba(245,180,0,.09);
+      border: 1px solid rgba(245,180,0,.24);
+      font-size: .86rem;
+      font-weight: 900;
+    }
+
+    .hero {
+      padding: 54px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(245,180,0,.09);
+      border: 1px solid rgba(245,180,0,.27);
+      color: var(--gold-2);
+      font-size: .84rem;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.2rem, 5vw, 4.8rem);
+      line-height: .96;
+      letter-spacing: -2.4px;
+      max-width: 820px;
+    }
+
+    .hero p {
+      margin-top: 18px;
+      color: #d6d6d6;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      max-width: 720px;
+    }
+
+    .hero-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at top right, rgba(245,180,0,.16), transparent 38%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .flow-mini {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-mini div {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+    }
+
+    .flow-mini b {
+      min-width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(245,180,0,.12);
+      color: var(--gold-2);
+    }
+
+    .flow-mini strong {
+      display: block;
+      color: white;
+      margin-bottom: 3px;
+    }
+
+    .flow-mini span {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+
+    .demo-section {
+      padding: 26px 0 70px;
+    }
+
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 285px 1fr 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .scenario-panel {
+      padding: 18px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .scenario-panel h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .scenario-panel p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .92rem;
+      margin-bottom: 16px;
+    }
+
+    .scenario-buttons {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scenario-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(255,255,255,.045);
+      color: var(--text);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .scenario-btn strong {
+      display: block;
+      font-size: .96rem;
+      margin-bottom: 4px;
+    }
+
+    .scenario-btn span {
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+
+    .scenario-btn.active,
+    .scenario-btn:hover {
+      border-color: rgba(245,180,0,.42);
+      background: rgba(245,180,0,.10);
+    }
+
+    .start-btn {
+      width: 100%;
+      margin-top: 16px;
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), #a87800);
+      color: #080808;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 16px 38px rgba(245,180,0,.18);
+    }
+
+    .stage {
+      min-height: 725px;
+      padding: 18px;
+    }
+
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .stage-title h2 {
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      margin-bottom: 4px;
+    }
+
+    .stage-title p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .94rem;
+    }
+
+    .channel-label {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      color: var(--gold-2);
+      font-weight: 900;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .mock-area {
+      display: grid;
+      place-items: center;
+      min-height: 615px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at top right, rgba(245,180,0,.10), transparent 30%),
+        rgba(0,0,0,.20);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .phone {
+      width: min(410px, 100%);
+      padding: 12px;
+      border-radius: 38px;
+      background: #101010;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 16px;
+      border-radius: 28px 28px 0 0;
+      background: #151517;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-header.whatsapp {
+      background: linear-gradient(135deg, rgba(37,211,102,.20), transparent), #151517;
+    }
+
+    .chat-header.direct {
+      background: linear-gradient(135deg, rgba(214,41,118,.22), rgba(131,58,180,.16)), #151517;
+    }
+
+    .chat-header.sales {
+      background: linear-gradient(135deg, rgba(245,180,0,.16), rgba(77,163,255,.10)), #151517;
+    }
+
+    .avatar {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #080808;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), #8a6200);
+    }
+
+    .chat-header.direct .avatar {
+      color: white;
+      background: linear-gradient(135deg, #ff0069, #f5b400, #7a3cff);
+    }
+
+    .chat-header strong {
+      display: block;
+      color: white;
+    }
+
+    .chat-header span {
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .chat-body {
+      height: 500px;
+      overflow-y: auto;
+      padding: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(245,180,0,.10), transparent 30%),
+        #080808;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 18px;
+      line-height: 1.45;
+      font-size: .92rem;
+      white-space: pre-line;
+      animation: pop .2s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.client {
+      margin-left: auto;
+      color: white;
+      background: linear-gradient(135deg, #1e6b40, #0b7d3f);
+      border-top-right-radius: 4px;
+    }
+
+    .message.ai {
+      color: #f1f1f1;
+      background: #171719;
+      border: 1px solid rgba(255,255,255,.08);
+      border-top-left-radius: 4px;
+    }
+
+    .message.max {
+      color: #f1f1f1;
+      background: linear-gradient(135deg, rgba(77,163,255,.18), rgba(255,255,255,.04));
+      border: 1px solid rgba(77,163,255,.30);
+      border-top-left-radius: 4px;
+    }
+
+    .message.system {
+      max-width: 100%;
+      text-align: center;
+      background: rgba(245,180,0,.10);
+      color: var(--gold-2);
+      border: 1px solid rgba(245,180,0,.18);
+      font-size: .82rem;
+      font-weight: 900;
+    }
+
+    .chat-input {
+      display: flex;
+      gap: 8px;
+      padding: 13px;
+      border-radius: 0 0 28px 28px;
+      background: #111113;
+      border-top: 1px solid var(--line);
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #080808;
+      color: white;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .chat-input button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0 14px;
+      background: linear-gradient(135deg, var(--gold), #a87800);
+      color: #080808;
+      font-weight: 900;
+    }
+
+    .post-wrap {
+      width: min(520px, 100%);
+      overflow: hidden;
+      border-radius: 28px;
+      background: #09090a;
+      border: 1px solid var(--line);
+      box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: #131316;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .profile .ig-avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff0069, #f5b400, #7a3cff);
+      color: white;
+      font-weight: 900;
+    }
+
+    .profile strong {
+      display: block;
+      color: white;
+    }
+
+    .profile span {
+      display: block;
+      color: var(--muted);
+      font-size: .80rem;
+      font-weight: 700;
+    }
+
+    .post-creative {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 28px;
+      background:
+        radial-gradient(circle at top left, rgba(245,180,0,.24), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,.12), transparent 30%),
+        linear-gradient(145deg, #111114, #050505);
+    }
+
+    .post-creative h3 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1;
+      letter-spacing: -1px;
+      margin: 12px auto;
+      max-width: 370px;
+    }
+
+    .phone-icon {
+      width: 90px;
+      height: 138px;
+      margin: 20px auto 0;
+      border-radius: 22px;
+      border: 2px solid rgba(245,180,0,.55);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 0 30px rgba(245,180,0,.18);
+    }
+
+    .phone-icon:before {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 8px;
+      background: rgba(245,180,0,.35);
+      border-radius: 999px;
+      margin: 35px auto 10px;
+    }
+
+    .phone-icon:after {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,180,0,.45);
+      margin: 40px auto 0;
+    }
+
+    .post-actions {
+      padding: 14px 16px 6px;
+      display: flex;
+      gap: 14px;
+      font-size: 1.35rem;
+    }
+
+    .caption {
+      padding: 0 16px 12px;
+      color: #e3e3e3;
+      line-height: 1.45;
+      font-size: .92rem;
+    }
+
+    .comments {
+      display: grid;
+      gap: 9px;
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .comment {
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+      color: #e9e9e9;
+      font-size: .90rem;
+      line-height: 1.4;
+      animation: pop .2s ease;
+    }
+
+    .comment.ai {
+      background: rgba(245,180,0,.09);
+      border-color: rgba(245,180,0,.22);
+    }
+
+    .comment strong {
+      color: white;
+    }
+
+    .comment.ai strong {
+      color: var(--gold-2);
+    }
+
+    .summary {
+      padding: 18px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .summary h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .summary p {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .92rem;
+      margin-bottom: 14px;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .status-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.35;
+    }
+
+    .status-dot {
+      min-width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.09);
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 900;
+    }
+
+    .status-item.done {
+      border-color: rgba(245,180,0,.25);
+      color: #ededed;
+      background: rgba(245,180,0,.08);
+    }
+
+    .status-item.done .status-dot {
+      color: #080808;
+      background: var(--gold);
+    }
+
+    .deal-box {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.24);
+      border: 1px solid rgba(245,180,0,.20);
+    }
+
+    .deal-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--gold-2);
+    }
+
+    .deal-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: .90rem;
+    }
+
+    .deal-row:last-child {
+      border-bottom: 0;
+    }
+
+    .deal-row span {
+      color: var(--muted);
+    }
+
+    .deal-row strong {
+      color: white;
+      text-align: right;
+    }
+
+    .footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .demo-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-panel,
+      .summary {
+        position: static;
+      }
+
+      .scenario-buttons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stage {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px 0;
+      }
+
+      .scenario-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .chat-body {
+        height: 450px;
+      }
+
+      .message {
+        max-width: 92%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-mark">NC</div>
+        <div>
+          <strong>NextControl</strong>
+          <span>Closer IA</span>
+        </div>
+      </a>
+
+      <div class="nav-pill">Demo única para apresentação ao cliente</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">WhatsApp + Instagram + SDR + MAX</span>
+          <h1>Veja a IA atendendo clientes e puxando venda em todos os canais.</h1>
+          <p>
+            Uma demonstração simples: escolha o canal, clique em iniciar e veja a IA responder,
+            qualificar o cliente e encaminhar para fechamento.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <h3>O que o cliente vai entender</h3>
+          <div class="flow-mini">
+            <div>
+              <b>1</b>
+              <div>
+                <strong>Cliente chama ou comenta</strong>
+                <span>WhatsApp, Direct ou comentário no post.</span>
+              </div>
+            </div>
+            <div>
+              <b>2</b>
+              <div>
+                <strong>NOVA qualifica</strong>
+                <span>Descobre dor, uso, pagamento e intenção.</span>
+              </div>
+            </div>
+            <div>
+              <b>3</b>
+              <div>
+                <strong>MAX puxa fechamento</strong>
+                <span>Apresenta opções, pergunta loja e encaminha a venda.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container demo-layout">
+        <aside class="panel scenario-panel">
+          <h2>Cenários da demo</h2>
+          <p>Use esses botões durante a apresentação. O cliente vê exatamente onde a IA atua.</p>
+
+          <div class="scenario-buttons">
+            <button class="scenario-btn active" data-scenario="whatsapp">
+              <strong>WhatsApp</strong>
+              <span>Cliente chama pedindo celular bom e barato.</span>
+            </button>
+
+            <button class="scenario-btn" data-scenario="direct">
+              <strong>Instagram Direct</strong>
+              <span>Cliente vem do post e pede preço.</span>
+            </button>
+
+            <button class="scenario-btn" data-scenario="comments">
+              <strong>Comentários no post</strong>
+              <span>IA responde comentários e chama no Direct.</span>
+            </button>
+
+            <button class="scenario-btn" data-scenario="full">
+              <strong>Fluxo SDR + MAX</strong>
+              <span>NOVA qualifica e MAX encaminha venda.</span>
+            </button>
+          </div>
+
+          <button class="start-btn" id="startSimulation">▶ Iniciar simulação</button>
+        </aside>
+
+        <section class="panel stage">
+          <div class="stage-head">
+            <div class="stage-title">
+              <h2 id="scenarioTitle">WhatsApp respondendo cliente</h2>
+              <p id="scenarioSubtitle">Aparência de conversa no WhatsApp com IA qualificando antes de oferecer.</p>
+            </div>
+            <div class="channel-label" id="channelLabel">WhatsApp</div>
+          </div>
+
+          <div class="mock-area" id="mockArea"></div>
+        </section>
+
+        <aside class="panel summary">
+          <h2>Status da oportunidade</h2>
+          <p>O painel mostra em que ponto a conversa está durante a simulação.</p>
+
+          <div class="status-list">
+            <div class="status-item" data-step="received">
+              <div class="status-dot">1</div>
+              <div>Lead recebido</div>
+            </div>
+            <div class="status-item" data-step="pain">
+              <div class="status-dot">2</div>
+              <div>Dor identificada</div>
+            </div>
+            <div class="status-item" data-step="max">
+              <div class="status-dot">3</div>
+              <div>MAX acionado</div>
+            </div>
+            <div class="status-item" data-step="sale">
+              <div class="status-dot">4</div>
+              <div>Venda encaminhada</div>
+            </div>
+          </div>
+
+          <div class="deal-box">
+            <h3>Resumo comercial</h3>
+            <div class="deal-row">
+              <span>Canal</span>
+              <strong id="dealChannel">WhatsApp</strong>
+            </div>
+            <div class="deal-row">
+              <span>Dor</span>
+              <strong id="dealPain">Aguardando</strong>
+            </div>
+            <div class="deal-row">
+              <span>Produto</span>
+              <strong id="dealProduct">Aguardando</strong>
+            </div>
+            <div class="deal-row">
+              <span>Pagamento</span>
+              <strong id="dealPayment">Aguardando</strong>
+            </div>
+            <div class="deal-row">
+              <span>Próxima ação</span>
+              <strong id="dealAction">Iniciar simulação</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    NextControl Closer IA — demo visual simples para WhatsApp, Instagram Direct e comentários em post.
+  </footer>
+
+  <script>
+    const scenarios = {
+      whatsapp: {
+        title: "WhatsApp respondendo cliente",
+        subtitle: "Aparência de conversa no WhatsApp com IA qualificando antes de oferecer.",
+        label: "WhatsApp",
+        type: "chat",
+        headerClass: "whatsapp",
+        avatar: "W",
+        headerTitle: "WhatsApp — Loja de Celulares",
+        headerStatus: "NOVA online agora",
+        deal: {
+          channel: "WhatsApp",
+          pain: "Travamento",
+          product: "Moto G84",
+          payment: "Parcelado",
+          action: "Confirmar disponibilidade"
+        },
+        messages: [
+          { from: "client", text: "Oi, tem celular bom e barato?" },
+          { from: "ai", text: "NOVA: Tenho sim 😊 Para te indicar certo: você quer menor preço, bateria forte ou desempenho sem travar?" },
+          { from: "client", text: "Meu celular trava muito." },
+          { from: "ai", text: "NOVA: Entendi. Isso atrapalha mais no trabalho ou no dia a dia?" },
+          { from: "client", text: "Trabalho pelo WhatsApp, então atrapalha bastante." },
+          { from: "ai", text: "NOVA: Perfeito. Então não é só troca por vontade, é algo que atrapalha teu atendimento. Você prefere pagar à vista ou parcelado?" },
+          { from: "client", text: "Parcelado." },
+          { from: "system", text: "Briefing da NOVA: dor = travamento | uso = trabalho | pagamento = parcelado | lead quente." },
+          { from: "max", text: "MAX: Pelo teu caso, eu te mostraria duas opções: Samsung A15 em 12x de R$ 99,90 ou Moto G84 em 12x de R$ 133,25. Se couber na parcela, o Moto G84 é melhor para trabalho. Quer retirar na Loja Centro ou Bairro?" }
+        ],
+        steps: { received: 0, pain: 2, max: 7, sale: 8 }
+      },
+
+      direct: {
+        title: "Instagram Direct respondendo cliente",
+        subtitle: "Aparência de Direct com cliente vindo do post e pedindo preço.",
+        label: "Instagram Direct",
+        type: "chat",
+        headerClass: "direct",
+        avatar: "IG",
+        headerTitle: "Direct — @loja_celulares",
+        headerStatus: "respondendo no Instagram",
+        deal: {
+          channel: "Instagram Direct",
+          pain: "Preço + travamento",
+          product: "Samsung A15 ou Moto G84",
+          payment: "A definir",
+          action: "Escolher modelo"
+        },
+        messages: [
+          { from: "client", text: "Vi o post. Quero saber preço." },
+          { from: "ai", text: "NOVA: Te explico sim 😊 Antes de te passar valor, você quer trocar por travamento, bateria, câmera ou preço?" },
+          { from: "client", text: "Preço, mas o meu também trava." },
+          { from: "ai", text: "NOVA: Entendi. Então vou te direcionar sem jogar catálogo. Você usa mais para trabalho, estudo ou dia a dia?" },
+          { from: "client", text: "Dia a dia e WhatsApp." },
+          { from: "ai", text: "NOVA: Certo. Vou chamar o MAX para te mostrar duas opções objetivas." },
+          { from: "system", text: "NOVA encaminhou o lead para o MAX com contexto." },
+          { from: "max", text: "MAX: Para menor preço, eu começaria no Samsung A15 em 12x de R$ 99,90. Para desempenho melhor, Moto G84 em 12x de R$ 133,25. Qual faz mais sentido para você?" }
+        ],
+        steps: { received: 0, pain: 2, max: 6, sale: 7 }
+      },
+
+      comments: {
+        title: "Comentários no post do Instagram",
+        subtitle: "Aparência de postagem com IA respondendo comentários e puxando para o Direct.",
+        label: "Comentários no post",
+        type: "post",
+        deal: {
+          channel: "Comentários Instagram",
+          pain: "Preço / travamento",
+          product: "Encaminhar no Direct",
+          payment: "A definir",
+          action: "Chamar no Direct"
+        },
+        comments: [
+          { user: "cliente_ana", text: "preço?", ai: false },
+          { user: "loja_celulares", text: "Ana, te chamei no Direct 😊 Vou entender teu uso e te mandar a melhor opção.", ai: true },
+          { user: "cliente_marcos", text: "meu celular trava muito", ai: false },
+          { user: "loja_celulares", text: "Marcos, te chamei no Direct. Vou te mostrar duas opções que façam sentido para teu uso.", ai: true },
+          { user: "cliente_joao", text: "tem parcelado?", ai: false },
+          { user: "loja_celulares", text: "Tem sim, João. Te chamei no Direct para ver a melhor condição sem te mandar opção errada.", ai: true }
+        ],
+        steps: { received: 0, pain: 2, max: 4, sale: 5 }
+      },
+
+      full: {
+        title: "Fluxo completo SDR + MAX",
+        subtitle: "A NOVA qualifica e o MAX entra na mesma conversa para puxar fechamento.",
+        label: "SDR + MAX",
+        type: "chat",
+        headerClass: "sales",
+        avatar: "NC",
+        headerTitle: "NOVA + MAX — Atendimento Comercial",
+        headerStatus: "fluxo de venda ativo",
+        deal: {
+          channel: "Fluxo completo",
+          pain: "Travamento no trabalho",
+          product: "Moto G84",
+          payment: "12x de R$ 133,25",
+          action: "Confirmar loja e disponibilidade"
+        },
+        messages: [
+          { from: "ai", text: "NOVA: Oi! Para eu te ajudar certo: hoje o maior problema do teu celular é travamento, bateria, câmera, memória ou preço?" },
+          { from: "client", text: "Travamento. Eu uso para trabalho." },
+          { from: "ai", text: "NOVA: Entendi. Então isso impacta teu dia. Você prefere pagar à vista ou parcelado?" },
+          { from: "client", text: "Parcelado." },
+          { from: "ai", text: "NOVA: Ótimo. A decisão é contigo mesmo?" },
+          { from: "client", text: "Sim, sou eu que decido." },
+          { from: "system", text: "Briefing da NOVA: dor = travamento | uso = trabalho | pagamento = parcelado | decisor = sim." },
+          { from: "max", text: "MAX: A Nova me passou teu caso. Vou te mostrar só duas opções para facilitar:\n\n1) Samsung A15 — 12x de R$ 99,90\n2) Moto G84 — 12x de R$ 133,25\n\nSe couber na parcela, eu recomendo o Moto G84 para trabalho. Quer retirar na Loja Centro ou Bairro?" },
+          { from: "client", text: "Loja Centro." },
+          { from: "max", text: "MAX: Perfeito. Vou encaminhar Moto G84, 12x de R$ 133,25, retirada na Loja Centro. Próximo passo: confirmar disponibilidade e finalizar atendimento." }
+        ],
+        steps: { received: 1, pain: 2, max: 6, sale: 9 }
+      }
+    };
+
+    let currentScenario = "whatsapp";
+    let running = false;
+
+    const buttons = document.querySelectorAll(".scenario-btn");
+    const startButton = document.getElementById("startSimulation");
+    const mockArea = document.getElementById("mockArea");
+
+    const scenarioTitle = document.getElementById("scenarioTitle");
+    const scenarioSubtitle = document.getElementById("scenarioSubtitle");
+    const channelLabel = document.getElementById("channelLabel");
+
+    const dealChannel = document.getElementById("dealChannel");
+    const dealPain = document.getElementById("dealPain");
+    const dealProduct = document.getElementById("dealProduct");
+    const dealPayment = document.getElementById("dealPayment");
+    const dealAction = document.getElementById("dealAction");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentScenario = button.dataset.scenario;
+
+        buttons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        loadScenario(false);
+      });
+    });
+
+    startButton.addEventListener("click", () => {
+      loadScenario(true);
+    });
+
+    function loadScenario(animate) {
+      const scenario = scenarios[currentScenario];
+
+      running = false;
+      scenarioTitle.textContent = scenario.title;
+      scenarioSubtitle.textContent = scenario.subtitle;
+      channelLabel.textContent = scenario.label;
+
+      resetStatus();
+      updateDeal({
+        channel: scenario.deal.channel,
+        pain: "Aguardando",
+        product: "Aguardando",
+        payment: "Aguardando",
+        action: "Iniciar simulação"
+      });
+
+      if (scenario.type === "post") {
+        renderPostShell();
+
+        if (animate) {
+          animateComments(scenario);
+        } else {
+          renderStaticComments(scenario);
+          updateDeal(scenario.deal);
+          markAllStatus();
+        }
+
+        return;
+      }
+
+      renderChatShell(scenario);
+
+      if (animate) {
+        animateChat(scenario);
+      } else {
+        renderStaticChat(scenario);
+        updateDeal(scenario.deal);
+        markAllStatus();
+      }
+    }
+
+    function renderChatShell(scenario) {
+      mockArea.innerHTML = `
+        <div class="phone">
+          <div class="chat-header ${scenario.headerClass}">
+            <div class="avatar">${scenario.avatar}</div>
+            <div>
+              <strong>${scenario.headerTitle}</strong>
+              <span>${scenario.headerStatus}</span>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatThread"></div>
+
+          <div class="chat-input">
+            <input type="text" placeholder="Simulação visual..." disabled />
+            <button>Enviar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStaticChat(scenario) {
+      const thread = document.getElementById("chatThread");
+      thread.innerHTML = "";
+
+      scenario.messages.forEach(message => {
+        thread.appendChild(createMessage(message));
+      });
+
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function animateChat(scenario) {
+      if (running) return;
+      running = true;
+
+      const thread = document.getElementById("chatThread");
+      thread.innerHTML = "";
+      resetStatus();
+
+      updateDeal({
+        channel: scenario.deal.channel,
+        pain: "Aguardando",
+        product: "Aguardando",
+        payment: "Aguardando",
+        action: "Simulação em andamento"
+      });
+
+      scenario.messages.forEach((message, index) => {
+        setTimeout(() => {
+          thread.appendChild(createMessage(message));
+          thread.scrollTop = thread.scrollHeight;
+          applyProgress(scenario, index);
+
+          if (index === scenario.messages.length - 1) {
+            updateDeal(scenario.deal);
+            running = false;
+          }
+        }, index * 850);
+      });
+    }
+
+    function createMessage(message) {
+      const div = document.createElement("div");
+      div.className = `message ${message.from}`;
+      div.textContent = message.text;
+      return div;
+    }
+
+    function renderPostShell() {
+      mockArea.innerHTML = `
+        <div class="post-wrap">
+          <div class="post-top">
+            <div class="profile">
+              <div class="ig-avatar">LC</div>
+              <div>
+                <strong>@loja_celulares</strong>
+                <span>Post patrocinado</span>
+              </div>
+            </div>
+            <strong>•••</strong>
+          </div>
+
+          <div class="post-creative">
+            <div>
+              <span class="badge">Oferta da semana</span>
+              <h3>Celular travando ou bateria acabando?</h3>
+              <p>Comente “quero” e receba a melhor opção no Direct.</p>
+              <div class="phone-icon"></div>
+            </div>
+          </div>
+
+          <div class="post-actions">
+            <span>♡</span>
+            <span>💬</span>
+            <span>↗</span>
+          </div>
+
+          <div class="caption">
+            <strong>loja_celulares</strong>
+            Seu celular trava, descarrega rápido ou está com memória cheia?
+            Comente “quero” que a IA te chama no Direct.
+          </div>
+
+          <div class="comments" id="commentsThread"></div>
+        </div>
+      `;
+    }
+
+    function renderStaticComments(scenario) {
+      const comments = document.getElementById("commentsThread");
+      comments.innerHTML = "";
+
+      scenario.comments.forEach(comment => {
+        comments.appendChild(createComment(comment));
+      });
+    }
+
+    function animateComments(scenario) {
+      if (running) return;
+      running = true;
+
+      const comments = document.getElementById("commentsThread");
+      comments.innerHTML = "";
+      resetStatus();
+
+      updateDeal({
+        channel: scenario.deal.channel,
+        pain: "Aguardando",
+        product: "Aguardando",
+        payment: "Aguardando",
+        action: "Respondendo comentários"
+      });
+
+      scenario.comments.forEach((comment, index) => {
+        setTimeout(() => {
+          comments.appendChild(createComment(comment));
+          applyProgress(scenario, index);
+
+          if (index === scenario.comments.length - 1) {
+            updateDeal(scenario.deal);
+            running = false;
+          }
+        }, index * 850);
+      });
+    }
+
+    function createComment(comment) {
+      const div = document.createElement("div");
+      div.className = comment.ai ? "comment ai" : "comment";
+      div.innerHTML = `<strong>${comment.user}:</strong> ${comment.text}`;
+      return div;
+    }
+
+    function resetStatus() {
+      document.querySelectorAll(".status-item").forEach(item => {
+        item.classList.remove("done");
+      });
+    }
+
+    function markStatus(step) {
+      const item = document.querySelector(`.status-item[data-step="${step}"]`);
+      if (item) item.classList.add("done");
+    }
+
+    function markAllStatus() {
+      ["received", "pain", "max", "sale"].forEach(markStatus);
+    }
+
+    function applyProgress(scenario, index) {
+      if (index >= scenario.steps.received) markStatus("received");
+      if (index >= scenario.steps.pain) markStatus("pain");
+      if (index >= scenario.steps.max) markStatus("max");
+      if (index >= scenario.steps.sale) markStatus("sale");
+    }
+
+    function updateDeal(data) {
+      dealChannel.textContent = data.channel;
+      dealPain.textContent = data.pain;
+      dealProduct.textContent = data.product;
+      dealPayment.textContent = data.payment;
+      dealAction.textContent = data.action;
+    }
+
+    loadScenario(false);
+  </script>
+</body>
+</html>
